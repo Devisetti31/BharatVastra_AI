@@ -1,0 +1,6 @@
+{
+  "name": "Bharat Vastra",
+  "description": "Celebrate every moment with elegant Indian traditional and modern fashion collections for Men, Women, and Kids.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
