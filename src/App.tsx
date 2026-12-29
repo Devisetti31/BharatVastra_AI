@@ -13,6 +13,8 @@ import OffersPage from './pages/OffersPage';
 import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
+import SpinWin from './pages/SpinWin/SpinWin';
+import FloatingSpinButton from './components/FloatingSpinButton/FloatingSpinButton';
 import { CheckCircle2 } from 'lucide-react';
 
 function ToastBanner() {
@@ -23,7 +25,7 @@ function ToastBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-5 right-5 z-50 bg-[#292522] text-[#FFF4DF] px-4 py-3 rounded-xl shadow-xl border border-[#E7B83D] flex items-center gap-2.5 text-xs sm:text-sm font-medium max-w-sm"
+      className="fixed bottom-24 right-5 z-50 bg-[#292522] text-[#FFF4DF] px-4 py-3 rounded-xl shadow-xl border border-[#E7B83D] flex items-center gap-2.5 text-xs sm:text-sm font-medium max-w-sm"
     >
       <CheckCircle2 className="w-4 h-4 text-[#E7B83D] shrink-0" />
       <span>{toastMessage}</span>
@@ -48,10 +50,12 @@ export default function App() {
               <Route path="/product/:id" element={<ProductDetails />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/wishlist" element={<Wishlist />} />
+              <Route path="/spin-win" element={<SpinWin />} />
             </Routes>
           </main>
           <Footer />
           <QuickViewModal />
+          <FloatingSpinButton />
           <ToastBanner />
         </div>
       </Router>

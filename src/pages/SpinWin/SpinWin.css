@@ -1,0 +1,71 @@
+.bv-spinwin-hero-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(231, 184, 61, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(179, 38, 50, 0.14) 0%, transparent 45%),
+    linear-gradient(180deg, #fff4df 0%, #fbe9c8 50%, #fff4df 100%);
+}
+
+.bv-spinwin-card {
+  background-color: #fffbf4;
+  border: 1px solid rgba(41, 37, 34, 0.12);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px rgba(41, 37, 34, 0.08);
+}
+
+.bv-coupon-reveal {
+  animation: bvCouponPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bvCouponPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Lightweight Festive Confetti Particles */
+.bv-confetti-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bv-confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: bvConfettiFall 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes bvConfettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(380px) rotate(540deg) scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-coupon-reveal,
+  .bv-confetti-piece {
+    animation: none;
+  }
+  .bv-confetti-layer {
+    display: none;
+  }
+}

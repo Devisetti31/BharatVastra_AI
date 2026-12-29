@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Tag, Copy, Check, ArrowRight, Sparkles } from 'lucide-react';
+import { Tag, Copy, Check, ArrowRight, Sparkles, Gift } from 'lucide-react';
 import { offers } from '../data/offers';
 import { useCart } from '../context/CartContext';
 import OptimizedImage from './OptimizedImage';
@@ -40,6 +40,49 @@ export default function Offers() {
           <p className="bv-body text-[#5C534C]">
             Celebrate Diwali, weddings, and family milestones with curated festive discounts. Click any coupon code below to apply it directly to your shopping bag.
           </p>
+        </div>
+
+        {/* Spin & Win Interactive Promotional Banner */}
+        <div className="mb-10 rounded-2xl bg-gradient-to-r from-[#B32632] via-[#8F1D27] to-[#57345C] text-[#FFF4DF] p-6 sm:p-8 border-2 border-[#E7B83D] shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5">
+            <div
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FFF4DF] p-1.5 border-2 border-[#E7B83D] shadow-md shrink-0 flex items-center justify-center"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 64 64" className="w-full h-full">
+                <circle cx="32" cy="32" r="30" fill="#292522" />
+                <path d="M32 32 L32 2 A30 30 0 0 1 53.2 10.8 Z" fill="#B32632" />
+                <path d="M32 32 L53.2 10.8 A30 30 0 0 1 62 32 Z" fill="#E7B83D" />
+                <path d="M32 32 L62 32 A30 30 0 0 1 53.2 53.2 Z" fill="#57345C" />
+                <path d="M32 32 L53.2 53.2 A30 30 0 0 1 32 62 Z" fill="#E68A23" />
+                <path d="M32 32 L32 62 A30 30 0 0 1 10.8 53.2 Z" fill="#B32632" />
+                <path d="M32 32 L10.8 53.2 A30 30 0 0 1 2 32 Z" fill="#FFF4DF" />
+                <path d="M32 32 L2 32 A30 30 0 0 1 10.8 10.8 Z" fill="#57345C" />
+                <path d="M32 32 L10.8 10.8 A30 30 0 0 1 32 2 Z" fill="#E7B83D" />
+                <circle cx="32" cy="32" r="8" fill="#B32632" stroke="#E7B83D" strokeWidth="2.5" />
+              </svg>
+            </div>
+            <div>
+              <span className="bv-badge uppercase px-2.5 py-0.5 rounded bg-[#E7B83D] text-[#292522] inline-flex items-center gap-1 mb-2">
+                <Gift className="w-3.5 h-3.5" />
+                <span>Festive Luck &amp; Instant Deals</span>
+              </span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#FFF4DF] mb-1.5">
+                Spin the Wheel &amp; Win Exciting Rewards!
+              </h3>
+              <p className="bv-body-secondary text-[#FFF4DF]/90 max-w-xl">
+                Try your luck on the Bharat Vastra Spin &amp; Win wheel to unlock 5% to 20% off, ₹100 off, free shipping, or a festive surprise gift!
+              </p>
+            </div>
+          </div>
+
+          <Link
+            to="/spin-win"
+            className="bv-btn-secondary bg-[#E7B83D] hover:bg-[#FFF4DF] text-[#292522] border-[#E7B83D] px-7 py-3.5 text-sm font-bold shrink-0 shadow-md"
+          >
+            <span>SPIN NOW</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
         {/* Promotional Banners Grid */}

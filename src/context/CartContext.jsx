@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { parseSpinDemoCoupon } from '../utils/spinWheelLogic';
 
 const CartContext = createContext(null);
 
@@ -142,10 +143,19 @@ export function CartProvider({ children }) {
   const productDiscountSavings = cartOriginalTotal - cartSubtotal;
 
   const couponDiscountAmount = appliedCoupon
-    ? Math.round(cartSubtotal * (appliedCoupon.percent / 100))
+    ? appliedCoupon.percent
+      ? Math.round(cartSubtotal * (appliedCoupon.percent / 100))
+      : appliedCoupon.flatAmount
+      ? Math.min(cartSubtotal, appliedCoupon.flatAmount)
+      : 0
     : 0;
 
-  const shippingFee = cartSubtotal === 0 ? 0 : cartSubtotal >= 2999 ? 0 : 149;
+  const shippingFee =
+    cartSubtotal === 0
+      ? 0
+      : cartSubtotal >= 2999 || appliedCoupon?.freeShipping
+      ? 0
+      : 149;
   const cartTotal = Math.max(0, cartSubtotal - couponDiscountAmount + shippingFee);
 
   const applyCouponCode = (code) => {
@@ -156,14 +166,16 @@ export function CartProvider({ children }) {
       PARIVAR25: { code: 'PARIVAR25', percent: 12, label: 'Family Bundle Extra 12% Off' },
       NAYA20: { code: 'NAYA20', percent: 10, label: 'New Season Extra 10% Off' }
     };
-    if (validCoupons[clean]) {
-      setAppliedCoupon(validCoupons[clean]);
-      showToast(`Coupon ${clean} applied! (${validCoupons[clean].label})`);
-      return { success: true, message: `${validCoupons[clean].label} applied!` };
+    const resolvedCoupon = validCoupons[clean] || parseSpinDemoCoupon(clean);
+    if (resolvedCoupon) {
+      setAppliedCoupon(resolvedCoupon);
+      showToast(`Coupon ${clean} applied! (${resolvedCoupon.label})`);
+      return { success: true, message: `${resolvedCoupon.label} applied!` };
     }
     return {
       success: false,
-      message: 'Invalid code. Try UTSAV50, PARAMPARA30, PARIVAR25, or NAYA20.'
+      message:
+        'Invalid code. Try UTSAV50, PARAMPARA30, PARIVAR25, NAYA20, or a Spin & Win code.'
     };
   };
 

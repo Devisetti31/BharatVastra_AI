@@ -330,6 +330,13 @@ export default function Cart() {
                   </div>
                 )}
 
+                {appliedCoupon?.freeGift && (
+                  <div className="flex justify-between text-[#57345C]">
+                    <span>Festive Surprise Gift ({appliedCoupon.code})</span>
+                    <span className="font-semibold">FREE</span>
+                  </div>
+                )}
+
                 <div className="flex justify-between text-[#5C534C]">
                   <span>Shipping</span>
                   <span className="font-semibold text-[#292522]">
